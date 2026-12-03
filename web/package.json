@@ -58,7 +58,8 @@
   "overrides": {
     "license-checker-rseidelsohn": {
       "glob": "^14.0.3",
-      "minimatch": "^11.0.4"
+      "minimatch": "^11.0.4",
+      "tar": "^8.0.2"
     },
     "shadcn": {
       "minimatch": "^11.0.4"

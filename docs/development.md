@@ -123,10 +123,14 @@ alice and bob): `make check` fails on a lab identifier through the denylist in `
 ### npm overrides
 
 `web/package.json` overrides `glob` (`^14.0.3`) and `minimatch` (`^11.0.4`) under
-`license-checker-rseidelsohn` and `shadcn` only, for GHSA-3g3m-2fjr-6pw4 and GHSA-g3hv-75wg-m249.
-Both are dev tools; nothing of them ships in `web/dist`. Their releases still pin older majors
-(through `@npmcli/arborist`, `@npmcli/package-json` and `ts-morph`), so `npm update` cannot reach
-the fixes. Remove each override once a release of its parent allows the patched major, then run
+`license-checker-rseidelsohn` and `shadcn` only, for GHSA-3g3m-2fjr-6pw4 and GHSA-g3hv-75wg-m249,
+and `tar` (`^8.0.2`) under `license-checker-rseidelsohn` only, for the node-tar advisories no 7.x
+release fixes (GHSA-7c32-79xj-j3jp and others). Both are dev tools; nothing of them ships in
+`web/dist`. Their releases still pin older majors (through `@npmcli/arborist`,
+`@npmcli/package-json` and `ts-morph`; `tar` through `pacote` and `node-gyp`), so `npm update`
+cannot reach the fixes. tar 8 changed the stream API that `pacote` and `node-gyp` extract and pack
+with; `scripts/licenses.mjs` only reads `node_modules`, which loads `tar` but calls none of it.
+Remove each override once a release of its parent allows the patched major, then run
 `npm install` so the lockfile follows.
 
 ## Layout
