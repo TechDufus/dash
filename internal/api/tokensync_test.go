@@ -8,6 +8,7 @@ import (
 	"path/filepath"
 	"slices"
 	"testing"
+	"time"
 
 	"github.com/TechDufus/dash/internal/auth"
 	"github.com/TechDufus/dash/internal/auth/authtest"
@@ -30,7 +31,7 @@ func TestProxyGroupChangeReachesTheTokens(t *testing.T) {
 	}
 	t.Cleanup(func() { _ = store.Close() })
 	s := newServer(func(d *Deps) {
-		d.Auth, d.Credentials, d.Tokens = proxy, store, tokens.New(store, proxy.Roles(), nil, nil)
+		d.Auth, d.Credentials, d.Tokens = proxy, store, tokens.New(store, proxy.Roles(), nil, func() time.Time { return fixedNow })
 	})
 	asBob := func(groups string, r req) *httptest.ResponseRecorder {
 		r.header = map[string]string{"X-Forwarded-Preferred-Username": "bob", "X-Forwarded-Groups": groups}
