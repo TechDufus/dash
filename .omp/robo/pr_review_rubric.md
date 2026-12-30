@@ -1,0 +1,6 @@
+Rank findings from the GitHub diff and trusted `main` by concrete impact. Cite the affected request, configuration or deployment and the changed line that breaks it.
+
+1. **Access and data safety first.** Trace browser Origin/CSRF checks, proxy trust, token audience and scope. Settings require a browser administrator; MCP stays read-only. Flag secret exposure, dial-guard bypasses, widened chart RBAC or missing action protections (`docs/security.md`).
+2. **State and availability.** Check stale `If-Match` handling on settings patches, audit intent before writes and rollback on reload failure. Check disabled or failing plugins leave other pages and streams usable.
+3. **Cross-layer contracts.** Trace changed REST/SSE payloads through `internal/model` or the plugin model, `tygo.yaml`, generated TypeScript and OpenAPI. Check new plugins for registration in `cmd/dash/plugins.go` and applicable web modules in `web/src/plugins/registry.ts`, plus a demo twin. Check schema changes against the config golden, chart and examples.
+4. **Evidence.** Look for tests of the affected failure path, matching docs, refreshed README screenshots for changed pictured pages and `CHANGELOG.md` under `## Unreleased` for user-visible changes. Distinguish missing evidence from a demonstrated regression.
