@@ -2,7 +2,7 @@
 
 # The build stages run on the build machine's platform and Go cross-compiles for the target, so a
 # multi-platform build needs no emulation: the final stage only copies files.
-FROM --platform=$BUILDPLATFORM node:26-alpine@sha256:c6ad9e9c1d80f6eb607c26b4b0a132ff7a2344fad1c78ea3baa2a7d4c8de6d94 AS web
+FROM --platform=$BUILDPLATFORM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS web
 WORKDIR /src/web
 COPY web/package.json web/package-lock.json ./
 # No dependency's install script runs in the build (design H.2).
